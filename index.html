@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Untitled] Bible Study Software</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body x-data="{ 
+    activeSection: 'hero',
+    downloads: { mac: 'https://github.com/JonathanHarris15/Darash/releases', windows: 'https://github.com/JonathanHarris15/Darash/releases' },
+    fetchLatestReleases() {
+        fetch('https://api.github.com/repos/JonathanHarris15/Darash/releases/latest')
+            .then(res => res.json())
+            .then(data => {
+                if (data.assets) {
+                    const macAsset = data.assets.find(a => a.name.endsWith('.dmg'));
+                    const winAsset = data.assets.find(a => a.name.endsWith('.exe'));
+                    if (macAsset) this.downloads.mac = macAsset.browser_download_url;
+                    if (winAsset) this.downloads.windows = winAsset.browser_download_url;
+                }
+            })
+            .catch(err => console.error('Error fetching releases:', err));
+    }
+}" x-init="fetchLatestReleases()">
+    <div class="gradient-bg"></div>
+
+    <header>
+        <a href="#hero" class="logo-btn" @click.prevent="document.getElementById('hero').scrollIntoView()">[U]</a>
+        <nav>
+            <a href="#features" @click.prevent="document.getElementById('features').scrollIntoView()">Features</a>
+            <a href="#install" @click.prevent="document.getElementById('install').scrollIntoView()">Install</a>
+            <a href="#releases" @click.prevent="document.getElementById('releases').scrollIntoView()">Release Notes</a>
+            <a href="#bug-report" @click.prevent="document.getElementById('bug-report').scrollIntoView()">Report A
+                Bug</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <h1 class="gradient-text">[Untitled] Bible Study Software</h1>
+            <p>No I haven't thought of a name yet please help</p>
+        </section>
+
+        <!-- Introduction Section -->
+        <section id="intro">
+            <div class="card prose">
+                <h2>Howdy!</h2>
+                <p>Welcome to <strong>[Untitled] bible study tool Alpha!</strong></p>
+                <p>Thank you for choosing to help with this project and provide feedback as it continues to grow. I also
+                    hope that through all of the bugs, this tool is genuinely helpful for you in your study of God's
+                    word.</p>
+                <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--glass-border);">
+                <p>As an alpha tester, your job is to help me find all of the little bugs and kinks that I can't find by
+                    myself and report them in the form at the bottom of this website. This looks like using the
+                    software, and then when you come across a bug, filling out the form.</p>
+                <p>An example of a bad bug report would be: <em>"The verse indentation is really laggy"</em></p>
+                <p>This could be made better by saying: <em>"When I highlight a word in the reading view, it is about 5
+                        seconds before I can indent verses again. It also seems like I can't scroll during this
+                        time"</em></p>
+                <p>You can also tell me when there are parts of the program that are cumbersome or just don't work the
+                    way you would want them to.</p>
+                <p>You will also notice that there is a terminal window that opens up when you start the application.
+                    This is normal and is used for debugging. If you close it the application will close as well.</p>
+
+                <div style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 1rem; margin-top: 2rem;">
+                    <h3 style="margin-top: 0;">Error Logs</h3>
+                    <p><strong>Windows:</strong> <code>%APPDATA%/JehuReader</code></p>
+                    <p><strong>Mac:</strong> <code>Cmd+Shift+G</code> →
+                        <code>~/Library/Application Support/JehuReader/</code></p>
+                </div>
+
+                <div style="margin-top: 2rem; color: var(--text-secondary); font-size: 0.9rem;">
+                    <p>-best,</p>
+                    <p><strong>Jonathan Harris</strong></p>
+                    <p>(580) 504-3816 | jono591737@gmail.com</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" style="max-width: 1400px;">
+            <h2 class="gradient-text">Features</h2>
+            <div class="features-container">
+                <!-- Bible Reading & Navigation -->
+                <div class="feature-card prose">
+                    <h3>📖 Bible Reading & Navigation</h3>
+                    <div class="feature-section">
+                        <h4>Multi-Translation Support</h4>
+                        <p>Jehu-Reader allows you to view multiple translations side-by-side or stacked.</p>
+                        <ul>
+                            <li><strong>How to use</strong>: Click the translation selector in the navigation bar to
+                                toggle translations. Drag and drop to reorder.</li>
+                        </ul>
+                    </div>
+                    <div class="feature-section">
+                        <h4>Chapter Navigation</h4>
+                        <p>Navigate through the Bible with ease using the navigation bar or bookmarks.</p>
+                        <ul>
+                            <li><strong>Navigation Bar</strong>: Use book and chapter dropdowns or
+                                <strong>Prev/Next</strong> buttons.</li>
+                            <li><strong>Bookmarks</strong>: Save specific locations and manage them in the sidebar.</li>
+                        </ul>
+                    </div>
+                    <div class="feature-section">
+                        <h4>Jump Scrollbar</h4>
+                        <p>A custom scrollbar providing a bird's-eye view of the current book.</p>
+                        <ul>
+                            <li><strong>Ticks</strong>: Markers indicate chapter boundaries.</li>
+                            <li><strong>Search Results</strong>: Matches appear as highlights for easy navigation.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Advanced Search -->
+                <div class="feature-card prose">
+                    <h3>🔍 Advanced Search</h3>
+                    <div class="feature-section">
+                        <p>A robust search engine with powerful logical operators.</p>
+                        <h4>Search Operators</h4>
+                        <ul>
+                            <li><code>AND</code>: Find verses containing both terms (e.g.,
+                                <code>faith AND works</code>).</li>
+                            <li><code>OR</code>: Find verses containing either term (e.g., <code>grace OR mercy</code>).
+                            </li>
+                            <li><code>NOT</code>: Exclude terms (e.g., <code>spirit NOT soul</code>).</li>
+                            <li><strong>Grouping</strong>: Use parentheses for complex queries.</li>
+                        </ul>
+                    </div>
+                    <div class="feature-section">
+                        <h4>Scoped Search</h4>
+                        <p>Limit your search to a specific range:</p>
+                        <ul>
+                            <li><strong>Verse / Chapter / Book</strong>: Narrow focus to current context.</li>
+                            <li><strong>Global</strong>: Search the entire Bible.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Study Tools -->
+                <div class="feature-card prose">
+                    <h3>🛠️ Study Tools</h3>
+                    <div class="feature-section">
+                        <h4>Marks & Highlighting</h4>
+                        <ul>
+                            <li>Highlight key words or phrases with customizable colors.</li>
+                            <li><strong>How to use</strong>: Right-click selection and choose from the <strong>Mark
+                                    Popup</strong>.</li>
+                        </ul>
+                    </div>
+                    <div class="feature-section">
+                        <h4>Symbols</h4>
+                        <ul>
+                            <li>Attach icons to verses for themes or concepts.</li>
+                            <li><strong>Suggested Symbols</strong>: AI-based suggestions based on verse content.</li>
+                        </ul>
+                    </div>
+                    <div class="feature-section">
+                        <h4>Arrows & Relationship Tracing</h4>
+                        <ul>
+                            <li><strong>Ghost Arrows</strong>: Hover to see icons, drag to draw connections.</li>
+                            <li><strong>Snaking Paths</strong>: Arrows automatically route around text.</li>
+                        </ul>
+                    </div>
+                    <div class="feature-section">
+                        <h4>Sentence Breaking</h4>
+                        <ul>
+                            <li>Split verses into individual sentences for granular study and indentation.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Organization & Outlining -->
+                <div class="feature-card prose">
+                    <h3>📝 Organization & Outlining</h3>
+                    <div class="feature-section">
+                        <h4>Book Outlines</h4>
+                        <ul>
+                            <li>Create hierarchical structures for any book.</li>
+                            <li><strong>Editing</strong>: Add sections, split verses, and build tree structures.</li>
+                        </ul>
+                    </div>
+                    <div class="feature-section">
+                        <h4>Rich Text Notes</h4>
+                        <ul>
+                            <li>Keep detailed notes with bold, italics, links, and lists.</li>
+                            <li><strong>Verse Links</strong>: Link notes directly to specific verses.</li>
+                        </ul>
+                    </div>
+                    <div class="feature-section">
+                        <h4>Split Views</h4>
+                        <ul>
+                            <li>Split views horizontally or vertically.</li>
+                            <li><strong>Linked Scrolling</strong>: Synchronize scrolling between passages.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Data & Export -->
+                <div class="feature-card prose">
+                    <h3>💾 Data & Export</h3>
+                    <div class="feature-section">
+                        <h4>Persistent Studies</h4>
+                        <ul>
+                            <li>Automatic saving to <code>study.json</code>.</li>
+                            <li>Full <strong>Undo/Redo</strong> support for most actions.</li>
+                        </ul>
+                    </div>
+                    <div class="feature-section">
+                        <h4>Exporting Content</h4>
+                        <ul>
+                            <li>Export notes and outlines to <strong>PDF or DOCX</strong>.</li>
+                            <li><strong>Customization</strong>: Adjust margins, fonts, and elements via the export
+                                dialog.</li>
+                        </ul>
+                    </div>
+                    <div class="feature-section">
+                        <h4>Appearance Settings</h4>
+                        <ul>
+                            <li>Customize fonts, sizes, spacing, and modern color themes.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Install Section -->
+        <section id="install">
+            <h2 class="gradient-text">Install</h2>
+            <div class="install-grid">
+                <!-- Mac Install -->
+                <div class="card prose install-card">
+                    <h3>Install on Mac</h3>
+                    <p>Apple inherently distrusts any software not in their Developer Program. Follow these steps:</p>
+                    <ol>
+                        <li>Click the download button below.</li>
+                        <li>Open the <code>.dmg</code> from Downloads.</li>
+                        <li>Try to open the application. <strong>When the error appears, click "Done"</strong>.</li>
+                        <img src="MacDownload.png" alt="Mac Download Warning">
+                        <li>Go to <strong>Settings > Privacy & Security > Security</strong>.</li>
+                        <img src="MacSettings.png" alt="Mac Security Settings">
+                        <li>Click <strong>"Open Anyway"</strong> and enter your password.</li>
+                        <img src="MacRunAnyway.png" alt="Mac Open Anyway">
+                    </ol>
+                    <a :href="downloads.mac" class="btn-download" download>Download Mac Installer (.dmg)</a>
+                </div>
+
+                <!-- Windows Install -->
+                <div class="card prose install-card">
+                    <h3>Install on Windows</h3>
+                    <p>Setup is simple, but Windows might show a warning initially:</p>
+                    <ol>
+                        <li>Download the installer.</li>
+                        <li>When the "Windows protected your PC" window appears:</li>
+                        <img src="WindowsWarning.png" alt="Windows Warning">
+                        <li>Click <strong>"More info"</strong> and then <strong>"Run anyway"</strong>.</li>
+                        <img src="WindowsRunAnyway.png" alt="Windows Run Anyway">
+                    </ol>
+                    <a :href="downloads.windows" class="btn-download" download>Download Windows Installer (.exe)</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Release Notes Section -->
+        <section id="releases" x-data="{ open: null }">
+            <h2 class="gradient-text">Release Notes</h2>
+
+            <!-- Latest Release -->
+            <div class="card prose" style="margin-bottom: 3rem;">
+                <h3
+                    style="color: var(--accent-gold); border-bottom: 1px solid var(--accent-gold); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
+                    Latest: v0.1.5</h3>
+                <div class="prose">
+                    <h4>✨ UI Enhancements</h4>
+                    <ul>
+                        <li><strong>Rich Text Headers</strong>: Improved header styling in the notes editor.</li>
+                        <li><strong>Formatting Toolbar</strong>: Enhanced reflect of current block's styling.</li>
+                    </ul>
+                    <h4>🐛 Bug Fixes & Stability</h4>
+                    <ul>
+                        <li><strong>Initialization Safety</strong>: Added deferred signal connections to prevent
+                            crashes.</li>
+                        <li><strong>Improved Reliability</strong>: Fixed scene overlay rendering.</li>
+                    </ul>
+                    <h4>🚀 Quality Assurance</h4>
+                    <ul>
+                        <li><strong>Green Suite</strong>: 123 passing tests (E2E, integration, and unit).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Past Releases -->
+            <div class="release-item">
+                <button class="release-header" @click="open === 'v0.1.4' ? open = null : open = 'v0.1.4'">
+                    v0.1.4 Release Notes
+                    <span x-text="open === 'v0.1.4' ? '−' : '+'"></span>
+                </button>
+                <div class="release-content prose" x-show="open === 'v0.1.4'" x-transition>
+                    <h4>✨ Architectural Refinement</h4>
+                    <ul>
+                        <li><strong>Major Refactoring</strong>: Compliant with architectural mandates.</li>
+                        <li><strong>Logic Isolation</strong>: Dedicated managers for docks, scene, and study.</li>
+                    </ul>
+                    <h4>🐛 Bug Fixes</h4>
+                    <ul>
+                        <li><strong>UI Connectivity</strong>: Fixed issues with new outlines and notes opening.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="release-item">
+                <button class="release-header" @click="open === 'v0.1.3' ? open = null : open = 'v0.1.3'">
+                    v0.1.3 Release Notes
+                    <span x-text="open === 'v0.1.3' ? '−' : '+'"></span>
+                </button>
+                <div class="release-content prose" x-show="open === 'v0.1.3'" x-transition>
+                    <h4>Key Changes</h4>
+                    <ul>
+                        <li><strong>Release Notes Feature</strong>: New in-app viewer.</li>
+                        <li><strong>Styling Playground</strong>: Real-time UI iteration tool.</li>
+                        <li><strong>Spellcheck</strong>: Added to outlines and notes.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="release-item">
+                <button class="release-header" @click="open === 'v0.1.2' ? open = null : open = 'v0.1.2'">
+                    v0.1.2 Release Notes
+                    <span x-text="open === 'v0.1.2' ? '−' : '+'"></span>
+                </button>
+                <div class="release-content prose" x-show="open === 'v0.1.2'" x-transition>
+                    <p>Welcome to Jehu-Reader v0.1.2! This update focuses on internal stability.</p>
+                    <ul>
+                        <li><strong>Theme Engine Improvements</strong>: Centralized design tokens.</li>
+                        <li><strong>Packaging</strong>: Improved Windows installer and auto-update.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report A Bug Section -->
+        <section id="bug-report">
+            <h2 class="gradient-text">Report A Bug</h2>
+            <div class="card form-container">
+                <iframe
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSfNLJ3Sqj-jnbTZj8wMpUlNcE_dy9qLuTOjFAlNMYhLXSjSZA/viewform?embedded=true"
+                    width="640" height="1500" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer
+        style="text-align: center; padding: 4rem 10%; color: var(--text-secondary); border-top: 1px solid var(--glass-border);">
+        <p>&copy; 2026 [Untitled] Bible Study Software. All rights reserved. (Totally not but this makes it look fancy)</p>
+    </footer>
+
+    <script>
+        // Smooth scroll fallback for browsers that don't support it in CSS
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
